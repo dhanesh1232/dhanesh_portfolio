@@ -1,11 +1,6 @@
 "use client";
 
-import {
-  motion,
-  AnimatePresence,
-  useScroll,
-  useMotionValueEvent,
-} from "framer-motion";
+import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
 import Link from "next/link";
 import * as React from "react";
 import { usePortfolio } from "@/context/parent";
@@ -70,16 +65,9 @@ export function Navbar() {
         transition={{ duration: 0.55, ease: [0.16, 1, 0.3, 1] }}
         className="fixed top-0 inset-x-0 z-50"
         style={{
-          borderBottom: scrolled
-            ? "1px solid var(--p-border)"
-            : "1px solid transparent",
-          background: navOpen
-            ? "transparent"
-            : scrolled
-              ? "rgba(8,10,14,0.9)"
-              : "transparent",
-          backdropFilter:
-            scrolled && !navOpen ? "blur(14px) saturate(180%)" : "none",
+          borderBottom: scrolled ? "1px solid var(--p-border)" : "1px solid transparent",
+          background: navOpen ? "transparent" : scrolled ? "rgba(8,10,14,0.9)" : "transparent",
+          backdropFilter: scrolled && !navOpen ? "blur(14px) saturate(180%)" : "none",
         }}
       >
         <div className="max-content flex items-center justify-between px-6 md:px-16 h-14">
@@ -90,10 +78,7 @@ export function Navbar() {
             style={{ fontFamily: "var(--font-syne), sans-serif" }}
             aria-label="Home"
           >
-            <span
-              className="transition-colors duration-200"
-              style={{ color: "var(--p-accent)" }}
-            >
+            <span className="transition-colors duration-200" style={{ color: "var(--p-accent)" }}>
               D
             </span>
             <span
@@ -105,10 +90,7 @@ export function Navbar() {
           </Link>
 
           {/* Desktop nav */}
-          <nav
-            className="hidden md:flex items-center gap-1"
-            aria-label="Main navigation"
-          >
+          <nav className="hidden md:flex items-center gap-1" aria-label="Main navigation">
             {navLinks.map((link) => {
               const isActive = active === link.href.replace("#", "");
               return (
@@ -183,9 +165,7 @@ export function Navbar() {
                   style={{
                     background: navOpen ? "var(--p-accent)" : "var(--p-text)",
                     top: navOpen ? "50%" : "0%",
-                    transform: navOpen
-                      ? "translateY(-50%) rotate(45deg)"
-                      : "none",
+                    transform: navOpen ? "translateY(-50%) rotate(45deg)" : "none",
                   }}
                 />
                 {/* Middle bar */}
@@ -203,9 +183,7 @@ export function Navbar() {
                   style={{
                     background: navOpen ? "var(--p-accent)" : "var(--p-text)",
                     bottom: navOpen ? "50%" : "0%",
-                    transform: navOpen
-                      ? "translateY(50%) rotate(-45deg)"
-                      : "none",
+                    transform: navOpen ? "translateY(50%) rotate(-45deg)" : "none",
                   }}
                 />
               </div>
@@ -220,8 +198,7 @@ export function Navbar() {
             initial={{ scaleX: 0, opacity: 0 }}
             animate={{ scaleX: 1, opacity: 1 }}
             style={{
-              background:
-                "linear-gradient(to right, var(--p-accent), transparent 70%)",
+              background: "linear-gradient(to right, var(--p-accent), transparent 70%)",
               width: "100%",
               transformOrigin: "left",
             }}
@@ -254,10 +231,7 @@ export function Navbar() {
             <div className="h-14 shrink-0" />
 
             {/* Amber accent line */}
-            <div
-              className="h-px w-16 mx-6"
-              style={{ background: "var(--p-accent)" }}
-            />
+            <div className="h-px w-16 mx-6" style={{ background: "var(--p-accent)" }} />
 
             {/* Nav links */}
             <div className="flex-1 flex flex-col justify-center px-6 py-8 overflow-y-auto">

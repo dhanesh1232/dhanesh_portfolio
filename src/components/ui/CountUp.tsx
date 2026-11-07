@@ -1,7 +1,7 @@
 "use client";
 
-import * as React from "react";
 import { useInView } from "framer-motion";
+import * as React from "react";
 
 /**
  * CountUp — Animates a number from 0 to `target` when scrolled into view.
@@ -45,7 +45,7 @@ export function CountUp({
       const elapsed = now - start;
       const progress = Math.min(elapsed / duration, 1);
       // Ease out cubic
-      const eased = 1 - Math.pow(1 - progress, 3);
+      const eased = 1 - (1 - progress) ** 3;
       setCount(Math.floor(eased * target));
 
       if (progress < 1) {
@@ -64,7 +64,9 @@ export function CountUp({
 
   return (
     <span ref={ref} className={className} style={style}>
-      {prefix}{count}{suffix}
+      {prefix}
+      {count}
+      {suffix}
     </span>
   );
 }

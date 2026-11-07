@@ -10,17 +10,11 @@
  * - Exposes `variant` for non-directional presets (fade, slide-left, slide-right, scale)
  */
 
+import { motion, useInView, type Variants } from "framer-motion";
 import * as React from "react";
-import { motion, useInView, Variants } from "framer-motion";
 import { useScrollDirection } from "@/hooks/useScrollDirection";
 
-type Variant =
-  | "rise"
-  | "fade"
-  | "slide-left"
-  | "slide-right"
-  | "scale"
-  | "clip";
+type Variant = "rise" | "fade" | "slide-left" | "slide-right" | "scale" | "clip";
 
 interface RevealProps {
   children: React.ReactNode;
@@ -44,11 +38,7 @@ interface RevealProps {
 
 const EASE_OUT_EXPO: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
-function buildVariants(
-  direction: "down" | "up",
-  variant: Variant,
-  offset: number,
-): Variants {
+function buildVariants(direction: "down" | "up", variant: Variant, offset: number): Variants {
   switch (variant) {
     case "fade":
       return {

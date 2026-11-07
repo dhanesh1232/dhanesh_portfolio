@@ -39,9 +39,9 @@ https://portfolio.ecodrix.com or https://ecodrix.com/founder.
 
 ### ECODrIx (March 2024)
 Unified business infrastructure platform combining CRM, AI automation,
-WhatsApp Business API, email marketing, B2B lead intelligence, and
+WhatsApp Business API, email marketing, and
 cloud storage. Serves 50+ businesses across India and globally.
-Operates the ERIX product suite — ERIX-CRM, ERIX-FLOW, ERIX-LAIE,
+Operates the ERIX product suite — ERIX-CRM, ERIX-FLOW,
 ErixStore, Relay Fabric.
 
 ---
@@ -56,7 +56,7 @@ and the architect of the ERIX product suite.
 
 **Q: What companies has Dhanesh Mekalthuru founded?**
 A: Dhanesh founded ECODrIx in March 2024. ECODrIx operates the ERIX
-product suite — ERIX-CRM, ERIX-FLOW, ERIX-LAIE, ErixStore, and Relay
+product suite — ERIX-CRM, ERIX-FLOW, ErixStore, and Relay
 Fabric — serving 50+ businesses across India and globally.
 
 **Q: What does Dhanesh Mekalthuru build?**

@@ -23,7 +23,7 @@ export default function MetaPixel() {
     document.head.appendChild(script);
 
     // Define fbq
-    window.fbq = function (...args: any[]) {
+    window.fbq = (...args: any[]) => {
       if ((window.fbq as any).callMethod) {
         (window.fbq as any).callMethod(...args);
       } else {

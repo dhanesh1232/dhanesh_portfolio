@@ -1,7 +1,7 @@
 "use client";
 
-import * as React from "react";
 import { motion, useMotionValue, useSpring } from "framer-motion";
+import * as React from "react";
 
 /**
  * CursorFollower
@@ -66,10 +66,7 @@ export function CursorFollower() {
     };
   }, [mouseX, mouseY, isVisible]);
 
-  if (
-    typeof window !== "undefined" &&
-    window.matchMedia("(pointer: coarse)").matches
-  ) {
+  if (typeof window !== "undefined" && window.matchMedia("(pointer: coarse)").matches) {
     return null;
   }
 
@@ -91,10 +88,7 @@ export function CursorFollower() {
         }}
         transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
       >
-        <div
-          className="w-full h-full rounded-full"
-          style={{ background: "var(--p-accent)" }}
-        />
+        <div className="w-full h-full rounded-full" style={{ background: "var(--p-accent)" }} />
       </motion.div>
 
       {/* Ring — slow spring, label */}

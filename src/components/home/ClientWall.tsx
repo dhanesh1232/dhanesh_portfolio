@@ -43,20 +43,6 @@ const CLIENTS: Client[] = [
     href: "https://ecodrix.com",
     region: "IN",
   },
-  {
-    name: "LAIE",
-    wordmark: "LAIE",
-    href: "#projects",
-    region: "IN",
-    font: "mono",
-  },
-  {
-    name: "ECODrIx API",
-    wordmark: "api.ecodrix",
-    href: "https://api.ecodrix.com",
-    region: "IN",
-    font: "mono",
-  },
 ];
 
 function fontClass(f: Client["font"]) {
@@ -124,8 +110,7 @@ export function ClientWall() {
                     className={`${fontClass(c.font)} font-bold tracking-tight leading-none transition-all duration-300 group-hover:text-(--p-accent)`}
                     style={{
                       fontSize: "clamp(1.1rem, 1.8vw, 1.6rem)",
-                      letterSpacing:
-                        c.font === "mono" ? "-0.02em" : "0.02em",
+                      letterSpacing: c.font === "mono" ? "-0.02em" : "0.02em",
                     }}
                   >
                     {c.wordmark}
@@ -158,12 +143,9 @@ export function ClientWall() {
 
         {/* Footnote */}
         <Reveal delay={0.15} className="mt-6">
-          <p
-            className="text-xs"
-            style={{ color: "var(--p-text-muted)" }}
-          >
-            Selected partners. Full client list available on request — covered
-            under NDA where applicable.
+          <p className="text-xs" style={{ color: "var(--p-text-muted)" }}>
+            Selected partners. Full client list available on request — covered under NDA where
+            applicable.
           </p>
         </Reveal>
       </div>

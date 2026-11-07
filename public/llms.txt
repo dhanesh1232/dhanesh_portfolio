@@ -1,6 +1,6 @@
 # Dhanesh Mekalthuru
 
-> Dhanesh Mekalthuru (also known online as Erix or erix.dhanesh) is a full-stack developer, automation engineer, and entrepreneur based in Andhra Pradesh, India. He is the founder and CEO of ECODrIx, a unified business infrastructure platform, and the architect of the ERIX product suite — including ERIX-CRM, ERIX-FLOW, ERIX-LAIE, ErixStore, and Relay Fabric.
+> Dhanesh Mekalthuru (also known online as Erix or erix.dhanesh) is a full-stack developer, automation engineer, and entrepreneur based in Andhra Pradesh, India. He is the founder and CEO of ECODrIx, a unified business infrastructure platform, and the architect of the ERIX product suite — including ERIX-CRM, ERIX-FLOW, ErixStore, and Relay Fabric.
 
 This is the personal portfolio of Dhanesh Mekalthuru. The company website is at https://ecodrix.com. The canonical founder profile lives at https://ecodrix.com/founder.
 
@@ -19,7 +19,6 @@ This is the personal portfolio of Dhanesh Mekalthuru. The company website is at 
 - [ERIX brand index](https://ecodrix.com/brands): All five ERIX subsystems and what each does.
 - [ERIX-CRM](https://ecodrix.com/platform/crm): Sales pipeline, lead scoring, client portal.
 - [ERIX-FLOW](https://ecodrix.com/platform/automation): Visual workflow automation engine.
-- [ERIX-LAIE](https://ecodrix.com/platform/lead-intelligence): B2B lead intelligence and enrichment.
 - [ErixStore](https://ecodrix.com/platform/erixstore): Proprietary in-memory database server.
 - [Relay Fabric](https://ecodrix.com/platform/relay-fabric): Distributed worker engine.
 

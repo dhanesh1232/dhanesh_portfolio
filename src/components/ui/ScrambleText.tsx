@@ -25,11 +25,10 @@ export function ScrambleText({
   duration = 900,
   startDelay = 300,
 }: ScrambleTextProps) {
+  // Deterministic first frame: Math.random() here made server and client HTML differ
+  // (React hydration error #418). Random scrambling starts in the effect below.
   const [display, setDisplay] = React.useState<string[]>(() =>
-    Array.from(
-      { length: text.length },
-      () => CHARS[Math.floor(Math.random() * CHARS.length)],
-    ),
+    Array.from({ length: text.length }, (_, i) => CHARS[(i * 7) % CHARS.length]),
   );
   const [done, setDone] = React.useState(false);
 

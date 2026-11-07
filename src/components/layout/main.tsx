@@ -1,13 +1,13 @@
 "use client";
 
-import * as React from "react";
 import { usePathname } from "next/navigation";
-import { Footer } from "./Footer";
+import type * as React from "react";
+import { CursorFollower } from "@/components/ui/CursorFollower";
+import { usePortfolio } from "@/context/parent";
 import { CTAFloat } from "./cta-float";
+import { Footer } from "./Footer";
 import { FilloutModal } from "./fill";
 import { OfferModal } from "./offer";
-import { usePortfolio } from "@/context/parent";
-import { CursorFollower } from "@/components/ui/CursorFollower";
 
 export const MainLayout = ({ children }: { children: React.ReactNode }) => {
   const path = usePathname();

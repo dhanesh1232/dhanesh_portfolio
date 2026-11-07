@@ -1,4 +1,4 @@
-import { Sparkles, Crown, Rocket } from "lucide-react";
+import { Crown, Rocket, Sparkles } from "lucide-react";
 export const categories = [
   "Health & Wellness",
   "Fitness & Gym",
@@ -225,8 +225,7 @@ export const highlights = [
   {
     title: "50+",
     subtitle: "Real Projects",
-    description:
-      "Web apps, automations, dashboards, landing pages, and open-source tools.",
+    description: "Web apps, automations, dashboards, landing pages, and open-source tools.",
     icon: "💼",
     gradient: "from-blue-500 to-cyan-500",
     color: "blue",
@@ -234,8 +233,7 @@ export const highlights = [
   {
     title: "15+",
     subtitle: "Core Skills",
-    description:
-      "From full-stack engineering to SEO, ads, workflows, and AI integrations.",
+    description: "From full-stack engineering to SEO, ads, workflows, and AI integrations.",
     icon: "⚡",
     gradient: "from-green-500 to-emerald-500",
     color: "green",

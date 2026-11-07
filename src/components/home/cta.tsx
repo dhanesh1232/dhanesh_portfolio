@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 import Link from "next/link";
-import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
+import { FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
 import { usePortfolio } from "@/context/parent";
 import { Button } from "../ui/button";
 
@@ -46,8 +46,7 @@ export function CTA() {
       <div
         className="absolute top-0 left-0 right-0 h-px"
         style={{
-          background:
-            "linear-gradient(to right, transparent, var(--p-accent), transparent)",
+          background: "linear-gradient(to right, transparent, var(--p-accent), transparent)",
         }}
       />
 
@@ -80,9 +79,7 @@ export function CTA() {
             >
               Have an idea?
               <br />
-              <span style={{ color: "var(--p-accent)" }}>
-                Let&apos;s build it.
-              </span>
+              <span style={{ color: "var(--p-accent)" }}>Let&apos;s build it.</span>
             </motion.h2>
 
             <motion.p
@@ -97,9 +94,8 @@ export function CTA() {
               className="mt-6 text-sm leading-relaxed max-w-md"
               style={{ color: "var(--p-text-muted)" }}
             >
-              Whether it&apos;s a startup idea, a system that needs automation,
-              or a website that needs to convert — I&apos;m open for
-              collaborations, contracts, and long-term builds.
+              Whether it&apos;s a startup idea, a system that needs automation, or a website that
+              needs to convert — I&apos;m open for collaborations, contracts, and long-term builds.
             </motion.p>
 
             {/* CTA buttons */}
@@ -178,8 +174,8 @@ export function CTA() {
                   className="text-sm leading-relaxed mb-4"
                   style={{ color: "var(--p-text-muted)" }}
                 >
-                  Pick a slot that works in your timezone — I&apos;ll come
-                  prepared with questions about your goals, scope, and stack.
+                  Pick a slot that works in your timezone — I&apos;ll come prepared with questions
+                  about your goals, scope, and stack.
                 </p>
                 <Button
                   onClick={() => handleToChangeState?.("fillOut", true)}
@@ -300,12 +296,10 @@ export function CTA() {
                     className="transition-all duration-200 hover:scale-110"
                     style={{ color: "var(--p-text-muted)" }}
                     onMouseEnter={(e) =>
-                      ((e.currentTarget as HTMLAnchorElement).style.color =
-                        "var(--p-accent)")
+                      ((e.currentTarget as HTMLAnchorElement).style.color = "var(--p-accent)")
                     }
                     onMouseLeave={(e) =>
-                      ((e.currentTarget as HTMLAnchorElement).style.color =
-                        "var(--p-text-muted)")
+                      ((e.currentTarget as HTMLAnchorElement).style.color = "var(--p-text-muted)")
                     }
                   >
                     <Icon size={18} />

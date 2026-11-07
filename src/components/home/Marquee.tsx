@@ -1,8 +1,8 @@
 "use client";
+import { AnimatePresence, motion, type Variants } from "framer-motion";
+import type React from "react";
 import { extractSkills } from "@/hooks/object-extractor";
 import { cn } from "@/lib/utils";
-import React from "react";
-import { motion, AnimatePresence, Variants } from "framer-motion";
 import { fadeUp } from "@/utils/motion";
 
 interface LogomarqueeProps {

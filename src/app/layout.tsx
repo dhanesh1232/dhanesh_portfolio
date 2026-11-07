@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, Syne } from "next/font/google";
 import "./globals.css";
-import { PortfolioProvider } from "@/context/parent";
-import { MainLayout } from "@/components/layout/main";
-import { Toaster } from "sonner";
 import Script from "next/script";
+import { Toaster } from "sonner";
+import { MainLayout } from "@/components/layout/main";
+import { PortfolioProvider } from "@/context/parent";
 
 const syne = Syne({
   variable: "--font-syne",
@@ -33,7 +33,7 @@ export const metadata: Metadata = {
     template: "%s | Dhanesh M.",
   },
   description:
-    "Dhanesh Mekalthuru (Erix) — full-stack developer, SaaS builder, and founder of ECODrIx. Architect of the ERIX-CRM, ERIX-FLOW, ERIX-LAIE, and ErixStore product suite. Building AI automation, n8n workflows, and web infrastructure end-to-end.",
+    "Dhanesh Mekalthuru (Erix) — full-stack developer, SaaS builder, and founder of ECODrIx. Architect of the ERIX-CRM, ERIX-FLOW and ErixStore product suite. Building AI automation, n8n workflows, and web infrastructure end-to-end.",
   metadataBase: new URL("https://portfolio.ecodrix.com"),
   keywords: [
     "Dhanesh Mekalthuru",
@@ -47,7 +47,6 @@ export const metadata: Metadata = {
     "ECODrix",
     "ERIX CRM",
     "ERIX-FLOW",
-    "ERIX-LAIE",
     "ErixStore",
     "Relay Fabric",
     "full stack developer India",
@@ -62,9 +61,7 @@ export const metadata: Metadata = {
     "node.js engineer India",
     "freelance full stack developer",
   ],
-  authors: [
-    { name: "Dhanesh Mekalthuru", url: "https://portfolio.ecodrix.com" },
-  ],
+  authors: [{ name: "Dhanesh Mekalthuru", url: "https://portfolio.ecodrix.com" }],
   creator: "Dhanesh Mekalthuru",
   publisher: "Dhanesh Mekalthuru",
   alternates: {
@@ -118,18 +115,16 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
-        <meta
-          name="facebook-domain-verification"
-          content="jl1vkjxmuowl2xl4ame6u3fdbltm1j"
-        />
+        <meta name="facebook-domain-verification" content="jl1vkjxmuowl2xl4ame6u3fdbltm1j" />
 
         {/* WebSite + Organization JSON-LD — anchors the portfolio in the
             same identity graph as ecodrix.com. Person schema lives in
             page.tsx so it loads on the homepage. */}
         <script
           type="application/ld+json"
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: static WebSite JSON-LD from constants
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
@@ -145,8 +140,7 @@ export default function RootLayout({
                 "@type": "SearchAction",
                 target: {
                   "@type": "EntryPoint",
-                  urlTemplate:
-                    "https://portfolio.ecodrix.com/?q={search_term_string}",
+                  urlTemplate: "https://portfolio.ecodrix.com/?q={search_term_string}",
                 },
                 "query-input": "required name=search_term_string",
               },
@@ -154,7 +148,8 @@ export default function RootLayout({
           }}
         />
 
-        <Script id="fb-pixel" strategy="afterInteractive">
+        {/* Idle-loaded so the pixel never competes with first paint. */}
+        <Script id="fb-pixel" strategy="lazyOnload">
           {`
     !function(f,b,e,v,n,t,s)
     {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
@@ -168,19 +163,19 @@ export default function RootLayout({
     fbq('track', 'PageView');
   `}
         </Script>
+      </head>
+
+      <body className={`${syne.variable} ${geist.variable} ${geistMono.variable} antialiased`}>
         <noscript>
+          {/* biome-ignore lint/performance/noImgElement: Meta Pixel no-JS beacon, not content */}
           <img
             height="1"
             width="1"
+            alt=""
             style={{ display: "none" }}
             src="https://www.facebook.com/tr?id=1134219955577693&ev=PageView&noscript=1"
           />
         </noscript>
-      </head>
-
-      <body
-        className={`${syne.variable} ${geist.variable} ${geistMono.variable} antialiased`}
-      >
         <PortfolioProvider>
           <Toaster
             theme="dark"

@@ -1,7 +1,7 @@
 "use client";
 
+import { AnimatePresence, motion } from "framer-motion";
 import * as React from "react";
-import { motion, AnimatePresence } from "framer-motion";
 import { Reveal } from "@/components/ui/Reveal";
 
 /* ──────────────────────────────────────────────────────────────────
@@ -57,11 +57,7 @@ export function FAQ() {
   const [open, setOpen] = React.useState<string | null>("01");
 
   return (
-    <section
-      id="faq"
-      className="section-pad"
-      style={{ background: "var(--p-bg)" }}
-    >
+    <section id="faq" className="section-pad" style={{ background: "var(--p-bg)" }}>
       <div className="max-content">
         {/* Eyebrow */}
         <Reveal className="flex items-center gap-3 mb-12">
@@ -81,23 +77,16 @@ export function FAQ() {
                   letterSpacing: "-0.01em",
                 }}
               >
-                Things clients ask{" "}
-                <span style={{ color: "var(--p-accent)" }}>
-                  before booking.
-                </span>
+                Things clients ask <span style={{ color: "var(--p-accent)" }}>before booking.</span>
               </h2>
             </Reveal>
           </div>
 
           <div className="lg:col-span-6 lg:pl-8 flex items-end">
             <Reveal offset={20} delay={0.1}>
-              <p
-                className="text-sm leading-relaxed"
-                style={{ color: "var(--p-text-muted)" }}
-              >
-                Eight answers covering payments, IP, timezones, NDAs, and the
-                fine print. Anything else, ask on the discovery call —
-                it&apos;s on me.
+              <p className="text-sm leading-relaxed" style={{ color: "var(--p-text-muted)" }}>
+                Eight answers covering payments, IP, timezones, NDAs, and the fine print. Anything
+                else, ask on the discovery call — it&apos;s on me.
               </p>
             </Reveal>
           </div>
@@ -139,9 +128,7 @@ export function FAQ() {
                     <span
                       className="text-lg font-light shrink-0 transition-all duration-300 mt-0.5"
                       style={{
-                        color: isOpen
-                          ? "var(--p-accent)"
-                          : "var(--p-text-muted)",
+                        color: isOpen ? "var(--p-accent)" : "var(--p-text-muted)",
                         transform: isOpen ? "rotate(45deg)" : "none",
                       }}
                     >

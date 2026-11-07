@@ -1,6 +1,6 @@
 "use client";
+import { AnimatePresence, motion } from "framer-motion";
 import * as React from "react";
-import { motion, AnimatePresence } from "framer-motion";
 
 const SERVICES = [
   {
@@ -28,12 +28,7 @@ const SERVICES = [
     timeline: "1 – 3 weeks",
     description:
       "Designing refined interfaces with consistent design systems, smooth interactions, and pixel-perfect execution. Clean code that translates complex requirements into intuitive user experiences.",
-    deliverables: [
-      "Design Systems",
-      "Responsive Layouts",
-      "Motion & Interaction",
-      "Accessibility",
-    ],
+    deliverables: ["Design Systems", "Responsive Layouts", "Motion & Interaction", "Accessibility"],
   },
   {
     id: "03",
@@ -44,12 +39,7 @@ const SERVICES = [
     timeline: "1 – 4 weeks",
     description:
       "Building n8n flows, LLM-powered chatbot agents, custom integrations, and automation pipelines that eliminate manual work, save hours, and run 24/7.",
-    deliverables: [
-      "n8n Workflows",
-      "AI Chatbots",
-      "Webhook Systems",
-      "CRM Automation",
-    ],
+    deliverables: ["n8n Workflows", "AI Chatbots", "Webhook Systems", "CRM Automation"],
   },
   {
     id: "04",
@@ -60,12 +50,7 @@ const SERVICES = [
     timeline: "Ongoing",
     description:
       "Creating high-converting landing pages, technical SEO audits, and automated Google/Meta ad funnels that turn traffic into qualified leads at scale.",
-    deliverables: [
-      "Technical SEO",
-      "Google Ads",
-      "Meta Ads",
-      "Conversion Funnels",
-    ],
+    deliverables: ["Technical SEO", "Google Ads", "Meta Ads", "Conversion Funnels"],
   },
   {
     id: "05",
@@ -76,12 +61,7 @@ const SERVICES = [
     timeline: "4 – 10 weeks",
     description:
       "Transforming raw ideas into full SaaS platforms: user auth, billing with Stripe, team management, admin dashboards, API design, and cloud deployment pipelines.",
-    deliverables: [
-      "Auth & Billing",
-      "Multi-tenancy",
-      "Admin Panels",
-      "API Architecture",
-    ],
+    deliverables: ["Auth & Billing", "Multi-tenancy", "Admin Panels", "API Architecture"],
   },
   {
     id: "06",
@@ -92,12 +72,7 @@ const SERVICES = [
     timeline: "1 – 3 weeks",
     description:
       "Connecting systems with custom APIs, webhook handlers, third-party integrations, and secure backend infrastructure designed for reliability and scale.",
-    deliverables: [
-      "API Design",
-      "Webhook Systems",
-      "Cloud Services",
-      "Backend Infra",
-    ],
+    deliverables: ["API Design", "Webhook Systems", "Cloud Services", "Backend Infra"],
   },
 ];
 
@@ -106,11 +81,7 @@ export default function Services() {
   const [currency, setCurrency] = React.useState<"USD" | "INR">("USD");
 
   return (
-    <section
-      id="services"
-      className="section-pad"
-      style={{ background: "var(--p-elevated)" }}
-    >
+    <section id="services" className="section-pad" style={{ background: "var(--p-elevated)" }}>
       <div className="max-content">
         {/* Eyebrow */}
         <motion.div
@@ -147,12 +118,9 @@ export default function Services() {
           transition={{ duration: 0.55, delay: 0.1 }}
           className="flex items-end justify-between gap-6 mb-12 flex-wrap"
         >
-          <p
-            className="text-sm leading-relaxed max-w-md"
-            style={{ color: "var(--p-text-muted)" }}
-          >
-            Indicative pricing — every project is scoped after a discovery
-            call. Domestic clients invoiced with GST.
+          <p className="text-sm leading-relaxed max-w-md" style={{ color: "var(--p-text-muted)" }}>
+            Indicative pricing — every project is scoped after a discovery call. Domestic clients
+            invoiced with GST.
           </p>
 
           <div
@@ -171,12 +139,8 @@ export default function Services() {
                   onClick={() => setCurrency(c)}
                   className="px-3 py-1.5 transition-colors duration-200"
                   style={{
-                    background: active
-                      ? "var(--p-accent)"
-                      : "transparent",
-                    color: active
-                      ? "var(--p-bg)"
-                      : "var(--p-text-muted)",
+                    background: active ? "var(--p-accent)" : "transparent",
+                    color: active ? "var(--p-bg)" : "var(--p-text-muted)",
                   }}
                 >
                   {c}
@@ -232,10 +196,7 @@ export default function Services() {
 
                     {/* Price + timeline (desktop) */}
                     <div className="hidden md:flex items-center gap-4 shrink-0">
-                      <span
-                        className="text-xs font-mono"
-                        style={{ color: "var(--p-text-faint)" }}
-                      >
+                      <span className="text-xs font-mono" style={{ color: "var(--p-text-faint)" }}>
                         {service.timeline}
                       </span>
                       <span
@@ -246,10 +207,7 @@ export default function Services() {
                           border: "1px solid rgba(245,158,11,0.18)",
                         }}
                       >
-                        From{" "}
-                        {currency === "USD"
-                          ? service.priceFrom
-                          : service.priceFromINR}
+                        From {currency === "USD" ? service.priceFrom : service.priceFromINR}
                       </span>
                     </div>
 
@@ -257,9 +215,7 @@ export default function Services() {
                     <span
                       className="text-lg font-light shrink-0 transition-all duration-300"
                       style={{
-                        color: isOpen
-                          ? "var(--p-accent)"
-                          : "var(--p-text-muted)",
+                        color: isOpen ? "var(--p-accent)" : "var(--p-text-muted)",
                         transform: isOpen ? "rotate(45deg)" : "none",
                       }}
                     >
@@ -290,9 +246,7 @@ export default function Services() {
 
                             {/* Engagement model row */}
                             <div className="flex flex-wrap items-center gap-4 text-[10px] font-mono uppercase tracking-widest">
-                              <span style={{ color: "var(--p-text-faint)" }}>
-                                Engagement
-                              </span>
+                              <span style={{ color: "var(--p-text-faint)" }}>Engagement</span>
                               <span style={{ color: "var(--p-text-muted)" }}>
                                 {service.engagement}
                               </span>
@@ -317,9 +271,7 @@ export default function Services() {
                                   className="flex items-center gap-2 text-xs"
                                   style={{ color: "var(--p-text-muted)" }}
                                 >
-                                  <span style={{ color: "var(--p-accent)" }}>
-                                    —
-                                  </span>
+                                  <span style={{ color: "var(--p-accent)" }}>—</span>
                                   {d}
                                 </li>
                               ))}

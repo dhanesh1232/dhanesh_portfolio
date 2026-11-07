@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { FaGithub, FaLinkedin, FaInstagram } from "react-icons/fa";
+import { FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
 
 const socialLinks = [
   { name: "GitHub", icon: FaGithub, href: "https://github.com/dhanesh1232" },
@@ -33,8 +33,7 @@ export function Footer() {
       <div
         className="h-px w-full"
         style={{
-          background:
-            "linear-gradient(to right, transparent, var(--p-accent) 30%, transparent)",
+          background: "linear-gradient(to right, transparent, var(--p-accent) 30%, transparent)",
         }}
       />
 
@@ -49,15 +48,11 @@ export function Footer() {
             className="font-display font-bold text-2xl mb-3 leading-tight"
             style={{ color: "var(--p-text)" }}
           >
-            From idea to{" "}
-            <span style={{ color: "var(--p-accent)" }}>live product.</span>
+            From idea to <span style={{ color: "var(--p-accent)" }}>live product.</span>
           </div>
-          <p
-            className="text-sm leading-relaxed max-w-sm"
-            style={{ color: "var(--p-text-muted)" }}
-          >
-            Full-stack development, SaaS infrastructure, AI automation, and
-            growth systems — end-to-end, no hand-offs, no surprises.
+          <p className="text-sm leading-relaxed max-w-sm" style={{ color: "var(--p-text-muted)" }}>
+            Full-stack development, SaaS infrastructure, AI automation, and growth systems —
+            end-to-end, no hand-offs, no surprises.
           </p>
 
           {/* Availability chip */}
@@ -72,10 +67,7 @@ export function Footer() {
               className="w-1.5 h-1.5 rounded-full amber-pulse"
               style={{ background: "#4ade80" }}
             />
-            <span
-              className="text-xs font-mono"
-              style={{ color: "var(--p-text-muted)" }}
-            >
+            <span className="text-xs font-mono" style={{ color: "var(--p-text-muted)" }}>
               Open to new projects
             </span>
           </div>

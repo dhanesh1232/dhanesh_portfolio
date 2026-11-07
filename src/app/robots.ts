@@ -32,13 +32,7 @@ export default function robots(): MetadataRoute.Robots {
       },
       ...aiAgents.map((agent) => ({
         userAgent: agent,
-        allow: [
-          "/",
-          "/llms.txt",
-          "/llms-full.txt",
-          "/llms-small.txt",
-          "/ai.txt",
-        ],
+        allow: ["/", "/llms.txt", "/llms-full.txt", "/llms-small.txt", "/ai.txt"],
         disallow: ["/api/", "/_next/"],
       })),
     ],

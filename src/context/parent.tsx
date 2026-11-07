@@ -1,8 +1,8 @@
 "use client";
-import { ToastProvider } from "@/components/ui/use-toast";
-import { defaultForm } from "@/lib/data";
 import { ThemeProvider } from "next-themes";
 import * as React from "react";
+import { ToastProvider } from "@/components/ui/use-toast";
+import { defaultForm } from "@/lib/data";
 
 interface PortfolioContextType {
   showFill: boolean;
@@ -16,7 +16,6 @@ interface PortfolioContextType {
   // New
   state?: Record<string, boolean>;
   handleToChangeState: (key: string, value: boolean) => void;
-  slotsLeft?: number;
   form: Record<string, string>;
   setForm: (value: Record<string, string>) => void;
 }
@@ -27,51 +26,16 @@ const defaultState: Record<string, boolean> = {
   offer: false,
 };
 
-const PortfolioContext = React.createContext<PortfolioContextType | undefined>(
-  undefined,
-);
+const PortfolioContext = React.createContext<PortfolioContextType | undefined>(undefined);
 
 export function PortfolioProvider({ children }: { children: React.ReactNode }) {
   const [showFill, setShowFill] = React.useState<boolean>(false);
   const [showOffer, setShowOffer] = React.useState<boolean>(false);
-  const [slotsLeft, setSlotsLeft] = React.useState<number>(85);
-  const [state, setState] =
-    React.useState<Record<string, boolean>>(defaultState);
+  const [state, setState] = React.useState<Record<string, boolean>>(defaultState);
   const [form, setForm] = React.useState<Record<string, string>>(defaultForm);
   const [navOpen, setNavOpen] = React.useState<boolean>(false);
 
-  React.useEffect(() => {
-    const interval = setInterval(() => {
-      setSlotsLeft((prev) => (prev > 82 ? prev - 1 : prev));
-    }, 7000);
-    return () => clearInterval(interval);
-  }, []);
-
-  // Facebook pixels tracking
-  React.useEffect(() => {
-    if (typeof window !== "undefined") {
-      console.log(
-        "fbq in client:",
-        (window as unknown as { fbq?: unknown }).fbq,
-      );
-    }
-  }, []);
-
-  React.useEffect(() => {
-    const handlePing = async () => {
-      try {
-        await fetch("https://api.ecodrix.com");
-      } catch (error) {
-        // Silently ignore network errors to prevent runtime crashes
-      }
-    };
-    handlePing();
-  }, []);
-
-  const handleToChangeState = (
-    key: keyof typeof defaultState,
-    value: boolean,
-  ) => {
+  const handleToChangeState = (key: keyof typeof defaultState, value: boolean) => {
     setState(() => ({
       ...defaultState,
       [key]: value,
@@ -79,12 +43,7 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <ThemeProvider
-      attribute="class"
-      defaultTheme="system"
-      enableSystem
-      disableTransitionOnChange
-    >
+    <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
       <ToastProvider>
         <PortfolioContext.Provider
           value={{
@@ -94,7 +53,6 @@ export function PortfolioProvider({ children }: { children: React.ReactNode }) {
             showOffer,
             state,
             handleToChangeState,
-            slotsLeft,
             form,
             setForm,
             navOpen,

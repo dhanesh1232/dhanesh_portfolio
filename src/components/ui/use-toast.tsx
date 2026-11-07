@@ -1,7 +1,7 @@
 // components/ui/toast-provider.jsx
 "use client";
-import { createContext, useState, useContext } from "react";
-import { X, Info, XCircle, CheckCircle, AlertTriangle } from "lucide-react";
+import { AlertTriangle, CheckCircle, Info, X, XCircle } from "lucide-react";
+import { createContext, useContext, useState } from "react";
 
 const ToastContext = createContext<
   | ((props: {

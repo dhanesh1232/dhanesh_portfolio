@@ -1,13 +1,13 @@
 "use client";
 
-import * as React from "react";
+import { Clock, Gift, type LucideIcon, Sparkles } from "lucide-react";
 import Link from "next/link";
-import { Clock, Gift, Sparkles, LucideIcon } from "lucide-react";
+import * as React from "react";
+import type { IconType } from "react-icons";
 import { BsWhatsapp } from "react-icons/bs";
-import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip";
 import { usePortfolio } from "@/context/parent";
 import { cn } from "@/lib/utils";
-import { IconType } from "react-icons";
+import { Tooltip, TooltipContent, TooltipTrigger } from "../ui/tooltip";
 
 /* ──────────────────────────────────────────────────────────────────
    Industrial editorial style: sharp corners, amber-system colors,

@@ -1,16 +1,16 @@
 "use client";
 
-import * as React from "react";
 import { motion } from "framer-motion";
-import { Reveal, RevealGroup } from "@/components/ui/Reveal";
-import { CountUp } from "@/components/ui/CountUp";
+import * as React from "react";
 import { GitHubPulse } from "@/components/home/GitHubPulse";
+import { CountUp } from "@/components/ui/CountUp";
+import { Reveal, RevealGroup } from "@/components/ui/Reveal";
 
-const STATS = [
+const STATS: { num: number; suffix: string; prefix?: string; label: string }[] = [
   { num: 3, suffix: "+", label: "Years of\nEngineering" },
-  { num: 20, suffix: "+", label: "Products\nShipped" },
-  { num: 5, suffix: "+", label: "Clients\nServed" },
-  { num: 3, suffix: "", prefix: "~", label: "SaaS\nLive" },
+  { num: 4, suffix: "", label: "Live\nSites" },
+  { num: 5, suffix: "", label: "npm\nPackages" },
+  { num: 1, suffix: "", label: "SaaS\nIn Build" },
 ];
 
 const fadeUp = {
@@ -22,11 +22,7 @@ const fadeUp = {
 
 export function About() {
   return (
-    <section
-      id="about"
-      className="section-pad"
-      style={{ background: "var(--p-elevated)" }}
-    >
+    <section id="about" className="section-pad" style={{ background: "var(--p-elevated)" }}>
       <div className="max-content">
         {/* Eyebrow */}
         <Reveal className="flex items-center gap-3 mb-16">
@@ -72,8 +68,7 @@ export function About() {
             <div
               className="mt-12 h-px"
               style={{
-                background:
-                  "linear-gradient(to right, var(--p-accent), transparent)",
+                background: "linear-gradient(to right, var(--p-accent), transparent)",
               }}
             />
 
@@ -84,10 +79,7 @@ export function About() {
                 { label: "Status", value: "Open to work" },
                 { label: "Focus", value: "SaaS · AI · Growth" },
               ].map((item) => (
-                <div
-                  key={item.label}
-                  className="flex items-baseline justify-between gap-4"
-                >
+                <div key={item.label} className="flex items-baseline justify-between gap-4">
                   <span
                     className="text-xs uppercase tracking-widest shrink-0"
                     style={{
@@ -97,10 +89,7 @@ export function About() {
                   >
                     {item.label}
                   </span>
-                  <span
-                    className="text-xs"
-                    style={{ color: "var(--p-text-muted)" }}
-                  >
+                  <span className="text-xs" style={{ color: "var(--p-text-muted)" }}>
                     {item.value}
                   </span>
                 </div>
@@ -123,9 +112,7 @@ export function About() {
             >
               Engineering with precision,
               <br />
-              <span style={{ color: "var(--p-accent)" }}>
-                shipping with purpose.
-              </span>
+              <span style={{ color: "var(--p-accent)" }}>shipping with purpose.</span>
             </motion.h2>
 
             <div className="space-y-5">
@@ -167,24 +154,14 @@ export function About() {
                   className="underline underline-offset-4 hover:opacity-80 transition-opacity"
                 >
                   Ecodrix
-                </a>
-                {" "}— AI automation, ad management, and web infrastructure in one platform.
+                </a>{" "}
+                — AI automation, ad management, and web infrastructure in one platform.
               </motion.p>
             </div>
 
             {/* Tech signature row */}
-            <motion.div
-              {...fadeUp}
-              className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2"
-            >
-              {[
-                "Next.js",
-                "TypeScript",
-                "Node.js",
-                "PostgreSQL",
-                "n8n",
-                "AI/LLMs",
-              ].map((t) => (
+            <motion.div {...fadeUp} className="mt-10 flex flex-wrap items-center gap-x-6 gap-y-2">
+              {["Next.js", "TypeScript", "Node.js", "PostgreSQL", "n8n", "AI/LLMs"].map((t) => (
                 <span
                   key={t}
                   className="text-xs uppercase tracking-widest"

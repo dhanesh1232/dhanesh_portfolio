@@ -1,8 +1,8 @@
 "use client";
 
+import { Check, X } from "lucide-react";
 import * as React from "react";
 import { Reveal } from "@/components/ui/Reveal";
-import { Check, X } from "lucide-react";
 
 /* ──────────────────────────────────────────────────────────────────
    Positioning — two halves:
@@ -67,11 +67,7 @@ const COMPARE = [
 
 export function Positioning() {
   return (
-    <section
-      id="positioning"
-      className="section-pad"
-      style={{ background: "var(--p-elevated)" }}
-    >
+    <section id="positioning" className="section-pad" style={{ background: "var(--p-elevated)" }}>
       <div className="max-content">
         {/* ── Header ── */}
         <Reveal className="flex items-center gap-3 mb-12">
@@ -92,21 +88,16 @@ export function Positioning() {
               >
                 Not for everyone.
                 <br />
-                <span style={{ color: "var(--p-accent)" }}>
-                  Right for the few.
-                </span>
+                <span style={{ color: "var(--p-accent)" }}>Right for the few.</span>
               </h2>
             </Reveal>
           </div>
           <div className="lg:col-span-6 lg:pl-8 flex items-end">
             <Reveal offset={20} delay={0.1}>
-              <p
-                className="text-sm leading-relaxed"
-                style={{ color: "var(--p-text-muted)" }}
-              >
-                Premium engineering takes focus. I take on projects where the
-                work is substantive, the partnership matters, and the outcome
-                is worth the rate. Here&apos;s how to know if we fit.
+              <p className="text-sm leading-relaxed" style={{ color: "var(--p-text-muted)" }}>
+                Premium engineering takes focus. I take on projects where the work is substantive,
+                the partnership matters, and the outcome is worth the rate. Here&apos;s how to know
+                if we fit.
               </p>
             </Reveal>
           </div>
@@ -127,10 +118,7 @@ export function Positioning() {
               }}
             >
               <div className="flex items-center gap-2 mb-6">
-                <Check
-                  className="w-4 h-4"
-                  style={{ color: "var(--p-accent)" }}
-                />
+                <Check className="w-4 h-4" style={{ color: "var(--p-accent)" }} />
                 <span
                   className="text-[10px] font-mono uppercase tracking-widest"
                   style={{ color: "var(--p-accent)" }}
@@ -163,10 +151,7 @@ export function Positioning() {
               style={{ borderBottom: "1px solid var(--p-border)" }}
             >
               <div className="flex items-center gap-2 mb-6">
-                <X
-                  className="w-4 h-4"
-                  style={{ color: "var(--p-text-faint)" }}
-                />
+                <X className="w-4 h-4" style={{ color: "var(--p-text-faint)" }} />
                 <span
                   className="text-[10px] font-mono uppercase tracking-widest"
                   style={{ color: "var(--p-text-faint)" }}
@@ -200,10 +185,7 @@ export function Positioning() {
         </Reveal>
 
         <Reveal offset={20}>
-          <div
-            className="overflow-hidden"
-            style={{ border: "1px solid var(--p-border)" }}
-          >
+          <div className="overflow-hidden" style={{ border: "1px solid var(--p-border)" }}>
             {/* Header row */}
             <div
               className="grid grid-cols-3 text-[10px] font-mono uppercase tracking-widest"
@@ -212,10 +194,7 @@ export function Positioning() {
                 borderBottom: "1px solid var(--p-border)",
               }}
             >
-              <div
-                className="px-4 py-4"
-                style={{ color: "var(--p-text-faint)" }}
-              >
+              <div className="px-4 py-4" style={{ color: "var(--p-text-faint)" }}>
                 Dimension
               </div>
               <div
@@ -245,10 +224,7 @@ export function Positioning() {
                 key={row.label}
                 className="grid grid-cols-3 text-sm"
                 style={{
-                  borderBottom:
-                    i === COMPARE.length - 1
-                      ? "none"
-                      : "1px solid var(--p-border)",
+                  borderBottom: i === COMPARE.length - 1 ? "none" : "1px solid var(--p-border)",
                 }}
               >
                 <div
@@ -271,9 +247,7 @@ export function Positioning() {
                   style={{
                     color: "var(--p-text)",
                     borderLeft: "1px solid var(--p-border)",
-                    background: row.meAccent
-                      ? "rgba(245,158,11,0.04)"
-                      : "transparent",
+                    background: row.meAccent ? "rgba(245,158,11,0.04)" : "transparent",
                   }}
                 >
                   {row.me}

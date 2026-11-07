@@ -1,10 +1,5 @@
 declare global {
-  type SkillCategory =
-    | "Frontend"
-    | "Backend & DB"
-    | "DevOps"
-    | "Marketing"
-    | "AI & Automation";
+  type SkillCategory = "Frontend" | "Backend & DB" | "DevOps" | "Marketing" | "AI & Automation";
 
   interface Skill {
     id: string;
@@ -17,4 +12,5 @@ declare global {
 
   type SkillsRecord = Record<SkillCategory, Skill[]>;
 }
+
 export {};

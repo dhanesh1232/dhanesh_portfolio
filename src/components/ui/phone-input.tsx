@@ -9,10 +9,8 @@ type Size = "sm" | "md" | "lg";
 type Variant = "default" | "ghost" | "filled";
 type IconPosition = "left" | "right";
 
-export interface StyledPhoneProps extends Omit<
-  React.ComponentProps<typeof PhoneInput>,
-  "onChange" | "value"
-> {
+export interface StyledPhoneProps
+  extends Omit<React.ComponentProps<typeof PhoneInput>, "onChange" | "value"> {
   value?: string;
   onChange?: (value: string | undefined) => void;
   size?: Size;
@@ -87,11 +85,7 @@ export const StyledPhoneInput = React.forwardRef<any, StyledPhoneProps>(
         : "";
 
     const iconPadding =
-      icon && iconPosition === "left"
-        ? "pl-9"
-        : icon && iconPosition === "right"
-          ? "pr-9"
-          : "";
+      icon && iconPosition === "left" ? "pl-9" : icon && iconPosition === "right" ? "pr-9" : "";
 
     // Style inner react-phone-number-input parts once
     useEffect(() => {
@@ -126,13 +120,7 @@ export const StyledPhoneInput = React.forwardRef<any, StyledPhoneProps>(
 
       root
         .querySelector<HTMLElement>(".PhoneInputCountryIcon")
-        ?.classList.add(
-          "w-5",
-          "h-4",
-          "rounded-[3px]",
-          "shadow-sm",
-          "overflow-hidden",
-        );
+        ?.classList.add("w-5", "h-4", "rounded-[3px]", "shadow-sm", "overflow-hidden");
 
       root
         .querySelector<HTMLElement>(".PhoneInputCountrySelectArrow")
@@ -183,11 +171,7 @@ export const StyledPhoneInput = React.forwardRef<any, StyledPhoneProps>(
           <p
             className={cn(
               "text-[11px]",
-              error
-                ? "text-red-500"
-                : success
-                  ? "text-emerald-400"
-                  : "text-muted-foreground",
+              error ? "text-red-500" : success ? "text-emerald-400" : "text-muted-foreground",
             )}
           >
             {helperText}

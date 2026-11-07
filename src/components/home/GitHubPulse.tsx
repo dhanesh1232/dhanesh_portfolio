@@ -1,9 +1,9 @@
 "use client";
 
-import * as React from "react";
 import { motion } from "framer-motion";
-import { Reveal } from "@/components/ui/Reveal";
+import * as React from "react";
 import { FaGithub } from "react-icons/fa";
+import { Reveal } from "@/components/ui/Reveal";
 
 /* ──────────────────────────────────────────────────────────────────
    GitHubPulse — quiet "I'm actively shipping" widget.
@@ -33,12 +33,12 @@ async function fetchGH(): Promise<Stats> {
   try {
     const [user, events, repos] = await Promise.all([
       fetch(`https://api.github.com/users/${GH_USER}`).then((r) => r.json()),
-      fetch(`https://api.github.com/users/${GH_USER}/events/public?per_page=100`).then(
-        (r) => r.json(),
+      fetch(`https://api.github.com/users/${GH_USER}/events/public?per_page=100`).then((r) =>
+        r.json(),
       ),
-      fetch(
-        `https://api.github.com/users/${GH_USER}/repos?per_page=100&sort=updated`,
-      ).then((r) => r.json()),
+      fetch(`https://api.github.com/users/${GH_USER}/repos?per_page=100&sort=updated`).then((r) =>
+        r.json(),
+      ),
     ]);
 
     if (user?.message) throw new Error(user.message);
@@ -66,7 +66,8 @@ async function fetchGH(): Promise<Stats> {
       loading: false,
     };
   } catch {
-    return FALLBACK;
+    // API failed or rate-limited: tiles show "—" rather than made-up numbers.
+    return { ...FALLBACK, loading: true };
   }
 }
 
@@ -121,20 +122,14 @@ export function GitHubPulse() {
 
   return (
     <Reveal offset={24}>
-      <div
-        className="overflow-hidden"
-        style={{ border: "1px solid var(--p-border)" }}
-      >
+      <div className="overflow-hidden" style={{ border: "1px solid var(--p-border)" }}>
         {/* Header */}
         <div
           className="flex items-center justify-between px-5 py-4"
           style={{ borderBottom: "1px solid var(--p-border)" }}
         >
           <div className="flex items-center gap-2.5">
-            <FaGithub
-              size={14}
-              style={{ color: "var(--p-text-muted)" }}
-            />
+            <FaGithub size={14} style={{ color: "var(--p-text-muted)" }} />
             <span
               className="text-[10px] font-mono uppercase tracking-widest"
               style={{ color: "var(--p-text-faint)" }}
@@ -154,17 +149,10 @@ export function GitHubPulse() {
         </div>
 
         {/* Stats row */}
-        <div
-          className="grid grid-cols-3"
-          style={{ borderBottom: "1px solid var(--p-border)" }}
-        >
+        <div className="grid grid-cols-3" style={{ borderBottom: "1px solid var(--p-border)" }}>
           <Tile value={stats.publicRepos} label="Repos" loading={stats.loading} />
           <Tile value={stats.followers} label="Followers" loading={stats.loading} />
-          <Tile
-            value={stats.recentPushes}
-            label="Recent pushes"
-            loading={stats.loading}
-          />
+          <Tile value={stats.recentPushes} label="Recent pushes" loading={stats.loading} />
         </div>
 
         {/* Languages + live dot */}
@@ -176,21 +164,19 @@ export function GitHubPulse() {
             >
               Top
             </span>
-            {(stats.loading ? FALLBACK.topLanguages : stats.topLanguages).map(
-              (lang) => (
-                <span
-                  key={lang}
-                  className="text-[10px] font-mono uppercase tracking-widest px-2 py-0.5"
-                  style={{
-                    color: "var(--p-accent)",
-                    background: "rgba(245,158,11,0.06)",
-                    border: "1px solid rgba(245,158,11,0.18)",
-                  }}
-                >
-                  {lang}
-                </span>
-              ),
-            )}
+            {(stats.loading ? FALLBACK.topLanguages : stats.topLanguages).map((lang) => (
+              <span
+                key={lang}
+                className="text-[10px] font-mono uppercase tracking-widest px-2 py-0.5"
+                style={{
+                  color: "var(--p-accent)",
+                  background: "rgba(245,158,11,0.06)",
+                  border: "1px solid rgba(245,158,11,0.18)",
+                }}
+              >
+                {lang}
+              </span>
+            ))}
           </div>
 
           <div className="flex items-center gap-2">

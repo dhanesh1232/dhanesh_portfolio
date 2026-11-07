@@ -1,5 +1,5 @@
-import { usePortfolio } from "@/context/parent";
 import { FilloutPopupEmbed } from "@fillout/react";
+import { usePortfolio } from "@/context/parent";
 
 export const FilloutModal = () => {
   const { state, handleToChangeState } = usePortfolio();

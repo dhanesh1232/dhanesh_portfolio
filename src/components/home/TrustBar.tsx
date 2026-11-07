@@ -1,8 +1,8 @@
 "use client";
 
+import { Clock, Globe2, Shield, Zap } from "lucide-react";
 import * as React from "react";
 import { Reveal } from "@/components/ui/Reveal";
-import { Clock, Shield, Zap, Globe2 } from "lucide-react";
 
 /* ──────────────────────────────────────────────────────────────────
    TrustBar — single-page trust signal strip.
@@ -14,9 +14,9 @@ import { Clock, Shield, Zap, Globe2 } from "lucide-react";
 ─────────────────────────────────────────────────────────────────── */
 
 const ZONES = [
-  { code: "IST", label: "Local",     tz: "Asia/Kolkata"      },
-  { code: "GMT", label: "London",    tz: "Europe/London"     },
-  { code: "EST", label: "New York",  tz: "America/New_York"  },
+  { code: "IST", label: "Local", tz: "Asia/Kolkata" },
+  { code: "GMT", label: "London", tz: "Europe/London" },
+  { code: "EST", label: "New York", tz: "America/New_York" },
   { code: "PST", label: "San Fran.", tz: "America/Los_Angeles" },
 ];
 
@@ -41,14 +41,7 @@ function useClock() {
   }, []);
 }
 
-const PAYMENTS = [
-  "Stripe",
-  "Wise",
-  "SWIFT",
-  "Razorpay",
-  "UPI",
-  "USDC",
-];
+const PAYMENTS = ["Stripe", "Wise", "SWIFT", "Razorpay", "UPI", "USDC"];
 
 const GEOS = ["IN", "US", "UAE", "UK", "EU"];
 
@@ -73,10 +66,7 @@ export function TrustBar() {
           {/* ── World clocks ── */}
           <Reveal className="lg:col-span-5" offset={20}>
             <div className="flex items-center gap-3 mb-4">
-              <Clock
-                className="w-3.5 h-3.5"
-                style={{ color: "var(--p-accent)" }}
-              />
+              <Clock className="w-3.5 h-3.5" style={{ color: "var(--p-accent)" }} />
               <span
                 className="text-[10px] font-mono uppercase tracking-widest"
                 style={{ color: "var(--p-text-faint)" }}
@@ -87,11 +77,7 @@ export function TrustBar() {
 
             <div className="grid grid-cols-4 gap-3">
               {ZONES.map((z) => (
-                <div
-                  key={z.code}
-                  className="flex flex-col"
-                  suppressHydrationWarning
-                >
+                <div key={z.code} className="flex flex-col" suppressHydrationWarning>
                   <span
                     className="font-display font-bold leading-none tabular-nums"
                     style={{
@@ -117,24 +103,16 @@ export function TrustBar() {
               ))}
             </div>
 
-            <p
-              className="mt-4 text-xs"
-              style={{ color: "var(--p-text-muted)" }}
-            >
-              Daily overlap with{" "}
-              <span style={{ color: "var(--p-accent)" }}>EU mornings</span> and{" "}
-              <span style={{ color: "var(--p-accent)" }}>US evenings</span>.
-              Async-first delivery.
+            <p className="mt-4 text-xs" style={{ color: "var(--p-text-muted)" }}>
+              Daily overlap with <span style={{ color: "var(--p-accent)" }}>EU mornings</span> and{" "}
+              <span style={{ color: "var(--p-accent)" }}>US evenings</span>. Async-first delivery.
             </p>
           </Reveal>
 
           {/* ── Engagement details ── */}
           <Reveal className="lg:col-span-3" offset={20} delay={0.05}>
             <div className="flex items-center gap-3 mb-4">
-              <Zap
-                className="w-3.5 h-3.5"
-                style={{ color: "var(--p-accent)" }}
-              />
+              <Zap className="w-3.5 h-3.5" style={{ color: "var(--p-accent)" }} />
               <span
                 className="text-[10px] font-mono uppercase tracking-widest"
                 style={{ color: "var(--p-text-faint)" }}
@@ -150,20 +128,14 @@ export function TrustBar() {
                 { k: "Reporting", v: "Weekly · Loom + Notion" },
                 { k: "Code", v: "Your repo · MIT or commercial" },
               ].map((row) => (
-                <li
-                  key={row.k}
-                  className="flex items-baseline justify-between gap-3"
-                >
+                <li key={row.k} className="flex items-baseline justify-between gap-3">
                   <span
                     className="text-[10px] font-mono uppercase tracking-widest shrink-0"
                     style={{ color: "var(--p-text-faint)" }}
                   >
                     {row.k}
                   </span>
-                  <span
-                    className="text-xs text-right"
-                    style={{ color: "var(--p-text-muted)" }}
-                  >
+                  <span className="text-xs text-right" style={{ color: "var(--p-text-muted)" }}>
                     {row.v}
                   </span>
                 </li>
@@ -174,10 +146,7 @@ export function TrustBar() {
           {/* ── Payments + GST ── */}
           <Reveal className="lg:col-span-2" offset={20} delay={0.1}>
             <div className="flex items-center gap-3 mb-4">
-              <Shield
-                className="w-3.5 h-3.5"
-                style={{ color: "var(--p-accent)" }}
-              />
+              <Shield className="w-3.5 h-3.5" style={{ color: "var(--p-accent)" }} />
               <span
                 className="text-[10px] font-mono uppercase tracking-widest"
                 style={{ color: "var(--p-text-faint)" }}
@@ -212,10 +181,7 @@ export function TrustBar() {
           {/* ── Geography ── */}
           <Reveal className="lg:col-span-2" offset={20} delay={0.15}>
             <div className="flex items-center gap-3 mb-4">
-              <Globe2
-                className="w-3.5 h-3.5"
-                style={{ color: "var(--p-accent)" }}
-              />
+              <Globe2 className="w-3.5 h-3.5" style={{ color: "var(--p-accent)" }} />
               <span
                 className="text-[10px] font-mono uppercase tracking-widest"
                 style={{ color: "var(--p-text-faint)" }}
@@ -240,10 +206,7 @@ export function TrustBar() {
               ))}
             </div>
 
-            <p
-              className="mt-3 text-xs leading-snug"
-              style={{ color: "var(--p-text-muted)" }}
-            >
+            <p className="mt-3 text-xs leading-snug" style={{ color: "var(--p-text-muted)" }}>
               Serving founders &amp; teams across 5+ regions.
             </p>
           </Reveal>

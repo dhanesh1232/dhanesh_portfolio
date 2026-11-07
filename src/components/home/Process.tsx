@@ -49,8 +49,7 @@ export function Process() {
       <div
         className="absolute top-0 left-0 right-0 h-px"
         style={{
-          background:
-            "linear-gradient(to right, var(--p-accent), transparent 60%)",
+          background: "linear-gradient(to right, var(--p-accent), transparent 60%)",
         }}
       />
 
@@ -70,8 +69,7 @@ export function Process() {
               color: "var(--p-text)",
             }}
           >
-            No surprises.{" "}
-            <span style={{ color: "var(--p-accent)" }}>No hand-offs.</span>
+            No surprises. <span style={{ color: "var(--p-accent)" }}>No hand-offs.</span>
             <br />
             Just working software.
           </h2>
@@ -83,8 +81,7 @@ export function Process() {
           <div
             className="absolute left-9 top-0 bottom-0 w-px hidden md:block"
             style={{
-              background:
-                "linear-gradient(to bottom, var(--p-accent), transparent 92%)",
+              background: "linear-gradient(to bottom, var(--p-accent), transparent 92%)",
             }}
           />
 
@@ -148,10 +145,8 @@ export function Process() {
                         className="text-[10px] font-mono uppercase tracking-widest px-2.5 py-1 shrink-0"
                         style={{
                           color: "var(--p-accent)",
-                          border:
-                            "1px solid var(--p-accent-border, var(--p-border-mid))",
-                          background:
-                            "var(--p-accent-dim, rgba(245,158,11,0.06))",
+                          border: "1px solid var(--p-accent-border, var(--p-border-mid))",
+                          background: "var(--p-accent-dim, rgba(245,158,11,0.06))",
                         }}
                       >
                         {step.duration}

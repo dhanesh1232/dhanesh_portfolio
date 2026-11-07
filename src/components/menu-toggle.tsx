@@ -1,16 +1,12 @@
 "use client";
-import { motion, AnimatePresence } from "framer-motion";
-import * as React from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import type * as React from "react";
 
 interface ToggleMeunuProps {
   isToggled?: boolean;
   onToggle?: (isOpen: boolean) => void;
 }
-export const MenuToggle: React.FC<ToggleMeunuProps> = ({
-  onToggle,
-  isToggled,
-  ...props
-}) => {
+export const MenuToggle: React.FC<ToggleMeunuProps> = ({ onToggle, isToggled, ...props }) => {
   const topVariants = {
     closed: { rotate: 0, y: 0 },
     open: { rotate: -45, y: 6 },

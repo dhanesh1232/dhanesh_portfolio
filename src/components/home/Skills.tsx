@@ -1,33 +1,33 @@
 "use client";
-import * as React from "react";
 import { motion } from "framer-motion";
+import { Search } from "lucide-react";
+import * as React from "react";
+import { IconType } from "react-icons";
 import {
-  SiReact,
-  SiNextdotjs,
-  SiTypescript,
-  SiTailwindcss,
-  SiJavascript,
-  SiNodedotjs,
-  SiExpress,
-  SiPostgresql,
-  SiMongodb,
-  SiPrisma,
+  SiChatbot,
   SiDocker,
-  SiVercel,
+  SiExpress,
   SiGit,
   SiGithubactions,
+  SiGoogleads,
+  SiGoogleanalytics,
   SiGraphql,
+  SiJavascript,
   SiJest,
   SiMeta,
-  SiGoogleanalytics,
-  SiOpenai,
+  SiMongodb,
   SiN8N,
-  SiChatbot,
+  SiNextdotjs,
+  SiNodedotjs,
+  SiOpenai,
+  SiPostgresql,
+  SiPrisma,
+  SiReact,
   SiRobotframework,
-  SiGoogleads,
+  SiTailwindcss,
+  SiTypescript,
+  SiVercel,
 } from "react-icons/si";
-import { IconType } from "react-icons";
-import { Search } from "lucide-react";
 import Logomarquee from "./Marquee";
 
 // ── Skill data ────────────────────────────────────────────────────
@@ -249,11 +249,7 @@ export function Skills() {
   const activeSkills = skills[active];
 
   return (
-    <section
-      id="skills"
-      className="section-pad"
-      style={{ background: "var(--p-elevated)" }}
-    >
+    <section id="skills" className="section-pad" style={{ background: "var(--p-elevated)" }}>
       <div className="max-content">
         {/* Eyebrow */}
         <motion.div
@@ -296,14 +292,9 @@ export function Skills() {
                 onClick={() => setActive(cat)}
                 className="text-left px-4 py-2 text-sm font-medium transition-all duration-200 border"
                 style={{
-                  borderColor:
-                    active === cat
-                      ? "var(--p-accent-border)"
-                      : "var(--p-border)",
-                  background:
-                    active === cat ? "var(--p-accent-dim)" : "transparent",
-                  color:
-                    active === cat ? "var(--p-accent)" : "var(--p-text-muted)",
+                  borderColor: active === cat ? "var(--p-accent-border)" : "var(--p-border)",
+                  background: active === cat ? "var(--p-accent-dim)" : "transparent",
+                  color: active === cat ? "var(--p-accent)" : "var(--p-text-muted)",
                   fontFamily: "var(--font-geist-mono)",
                 }}
               >

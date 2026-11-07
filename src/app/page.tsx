@@ -9,10 +9,8 @@ import { Process } from "@/components/home/Process";
 import { Projects } from "@/components/home/Projects";
 import Services from "@/components/home/Services";
 import { Skills } from "@/components/home/Skills";
-import Testimonials from "@/components/home/Testimonials";
 import { TrustBar } from "@/components/home/TrustBar";
 import { Navbar } from "@/components/layout/header";
-import Script from "next/script";
 
 const PERSON_LD = {
   "@context": "https://schema.org",
@@ -25,7 +23,7 @@ const PERSON_LD = {
   image: "https://portfolio.ecodrix.com/og-card.png",
   jobTitle: "Full-Stack Developer, SaaS Builder & Founder",
   description:
-    "Founder of ECODrIx, creator of the ERIX product suite (ERIX-CRM, ERIX-FLOW, ERIX-LAIE) and the ErixStore in-memory database. Full-stack engineer architecting AI automation systems and SaaS platforms.",
+    "Founder of ECODrIx, creator of the ERIX product suite (ERIX-CRM, ERIX-FLOW) and the ErixStore in-memory database. Full-stack engineer architecting AI automation systems and SaaS platforms.",
   email: "mailto:dhaneshreddy980@gmail.com",
   telephone: "+91-81439-63821",
   nationality: { "@type": "Country", name: "India" },
@@ -55,32 +53,22 @@ const PERSON_LD = {
     {
       "@type": "Brand",
       name: "ERIX-CRM",
-      description:
-        "Sales pipelines, lead scoring, and client portal communication infrastructure.",
+      description: "Sales pipelines, lead scoring, and client portal communication infrastructure.",
     },
     {
       "@type": "Brand",
       name: "ERIX-FLOW",
-      description:
-        "Drag-and-drop workflow visualizer and automation execution engine.",
-    },
-    {
-      "@type": "Brand",
-      name: "ERIX-LAIE",
-      description:
-        "Distributed scraping, B2B lead generation, and enrichment platform.",
+      description: "Drag-and-drop workflow visualizer and automation execution engine.",
     },
     {
       "@type": "Brand",
       name: "ErixStore",
-      description:
-        "Proprietary high-performance in-memory database and caching server.",
+      description: "Proprietary high-performance in-memory database and caching server.",
     },
     {
       "@type": "Brand",
       name: "Relay Fabric",
-      description:
-        "Distributed worker engine executing AI research and scraper campaigns across regions.",
+      description: "Distributed worker engine running background jobs across regions.",
     },
   ],
   knowsAbout: [
@@ -156,20 +144,17 @@ const SERVICE_LD = {
 export default function Home() {
   return (
     <>
-      <Script
-        id="ld-person"
+      {/* Server-rendered so crawlers read it without running JS. */}
+      <script
         type="application/ld+json"
-        strategy="afterInteractive"
-      >
-        {JSON.stringify(PERSON_LD)}
-      </Script>
-      <Script
-        id="ld-service"
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: static JSON-LD built from constants above
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(PERSON_LD) }}
+      />
+      <script
         type="application/ld+json"
-        strategy="afterInteractive"
-      >
-        {JSON.stringify(SERVICE_LD)}
-      </Script>
+        // biome-ignore lint/security/noDangerouslySetInnerHtml: static JSON-LD built from constants above
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(SERVICE_LD) }}
+      />
 
       <Navbar />
       <main>
@@ -180,7 +165,6 @@ export default function Home() {
         <Projects />
         <MidCTA />
         <ClientWall />
-        <Testimonials />
         <Services />
         <Process />
         <Positioning />

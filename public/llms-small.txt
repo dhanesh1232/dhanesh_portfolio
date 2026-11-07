@@ -1,6 +1,6 @@
 # Dhanesh Mekalthuru — Portfolio
 
-Full-stack engineer, automation builder, and founder of ECODrIx. Also known as Erix or erix.dhanesh online. Architect of the ERIX product suite (ERIX-CRM, ERIX-FLOW, ERIX-LAIE, ErixStore, Relay Fabric). Based in Andhra Pradesh, India.
+Full-stack engineer, automation builder, and founder of ECODrIx. Also known as Erix or erix.dhanesh online. Architect of the ERIX product suite (ERIX-CRM, ERIX-FLOW, ErixStore, Relay Fabric). Based in Andhra Pradesh, India.
 
 - **Portfolio**: https://portfolio.ecodrix.com
 - **Company**: https://ecodrix.com

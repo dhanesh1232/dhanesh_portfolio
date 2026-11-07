@@ -1,21 +1,33 @@
 "use client";
-import * as React from "react";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import Link from "next/link";
-import { usePortfolio } from "@/context/parent";
+import * as React from "react";
 import { ScrambleText } from "@/components/ui/ScrambleText";
+import { usePortfolio } from "@/context/parent";
 
 const STATS = [
   { value: "3+", label: "Years" },
-  { value: "20+", label: "Projects" },
-  { value: "5+", label: "Clients" },
-  { value: "3", label: "SaaS Live" },
+  { value: "4", label: "Live sites" },
+  { value: "5", label: "npm packages" },
+  { value: "1", label: "SaaS in build" },
 ];
 
 export const Hero = () => {
   const { handleToChangeState } = usePortfolio();
   const heroRef = React.useRef<HTMLElement>(null);
+
+  // Scroll story: hero content drifts up and fades, watermark slides, as the page moves on.
+  const reduceMotion = useReducedMotion();
+  const [mounted, setMounted] = React.useState(false);
+  React.useEffect(() => setMounted(true), []);
+  const { scrollYProgress: heroProgress } = useScroll({
+    target: mounted ? heroRef : undefined,
+    offset: ["start start", "end start"],
+  });
+  const contentY = useTransform(heroProgress, [0, 1], [0, reduceMotion ? 0 : -140]);
+  const contentFade = useTransform(heroProgress, [0, 0.85], [1, reduceMotion ? 1 : 0.1]);
+  const markX = useTransform(heroProgress, [0, 1], ["0%", reduceMotion ? "0%" : "-22%"]);
 
   // Mouse-tracking amber glow
   const [glow, setGlow] = React.useState({ x: 50, y: 50 });
@@ -41,8 +53,7 @@ export const Hero = () => {
         className="absolute inset-0 pointer-events-none select-none"
         aria-hidden
         style={{
-          backgroundImage:
-            "radial-gradient(circle, rgba(255,255,255,0.045) 1px, transparent 1px)",
+          backgroundImage: "radial-gradient(circle, rgba(255,255,255,0.045) 1px, transparent 1px)",
           backgroundSize: "32px 32px",
         }}
       />
@@ -60,16 +71,17 @@ export const Hero = () => {
         className="absolute inset-0 flex items-center justify-start pointer-events-none select-none overflow-hidden"
         aria-hidden
       >
-        <span
+        <motion.span
           className="font-display font-bold text-white leading-none pl-4 md:pl-10"
           style={{
             fontSize: "clamp(6rem, 22vw, 22rem)",
             opacity: 0.022,
             whiteSpace: "nowrap",
+            x: markX,
           }}
         >
           BUILD.
-        </span>
+        </motion.span>
       </div>
 
       {/* ── Top eyebrow bar ── */}
@@ -86,11 +98,7 @@ export const Hero = () => {
           />
           <span className="eyebrow">
             Full·Stack Developer &amp; SaaS Builder &amp; Founder of{" "}
-            <strong
-              style={{ color: "var(--p-accent)" }}
-            >
-              ECODrIx
-            </strong>
+            <strong style={{ color: "var(--p-accent)" }}>ECODrIx</strong>
           </span>
         </div>
         <span
@@ -104,8 +112,11 @@ export const Hero = () => {
         </span>
       </motion.div>
 
-      {/* ── Main grid ── */}
-      <div className="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-12 px-6 md:px-16 mt-6 md:mt-10 gap-y-8 items-end pb-4">
+      {/* ── Main grid ── (drifts up and fades as the story scrolls on) */}
+      <motion.div
+        style={{ y: contentY, opacity: contentFade }}
+        className="relative z-10 flex-1 grid grid-cols-1 lg:grid-cols-12 px-6 md:px-16 mt-6 md:mt-10 gap-y-8 items-end pb-4"
+      >
         {/* Left: name + bio + CTAs */}
         <div className="lg:col-span-8 flex flex-col justify-end">
           {/* Value proposition */}
@@ -136,10 +147,7 @@ export const Hero = () => {
               className="font-display font-bold leading-[0.88] tracking-tighter"
               style={{ color: "var(--p-text)" }}
             >
-              <span
-                className="block"
-                style={{ fontSize: "clamp(3.5rem, 13vw, 11rem)" }}
-              >
+              <span className="block" style={{ fontSize: "clamp(3.5rem, 13vw, 11rem)" }}>
                 <ScrambleText text="Dhanesh" startDelay={400} duration={950} />
               </span>
               <span
@@ -165,8 +173,8 @@ export const Hero = () => {
               className="max-w-xs text-sm leading-relaxed"
               style={{ color: "var(--p-text-muted)" }}
             >
-              I take your idea from a Google Doc to a live product — designed,
-              built, and deployed. Full-stack, end-to-end, no hand-offs.
+              I take your idea from a Google Doc to a live product — designed, built, and deployed.
+              Full-stack, end-to-end, no hand-offs.
             </p>
 
             <div className="flex flex-wrap items-center gap-3">
@@ -211,19 +219,10 @@ export const Hero = () => {
                   className="w-1.5 h-1.5 rounded-full amber-pulse"
                   style={{ background: "#4ade80" }}
                 />
-                <span
-                  className="text-xs font-mono"
-                  style={{ color: "var(--p-text-muted)" }}
-                >
-                  Next slot: Oct - Dec 2026
+                <span className="text-xs font-mono" style={{ color: "var(--p-text-muted)" }}>
+                  Open to select projects
                 </span>
               </div>
-              <span
-                className="text-xs font-mono"
-                style={{ color: "var(--p-text-faint)" }}
-              >
-                · limited spot open
-              </span>
             </div>
           </motion.div>
         </div>
@@ -263,7 +262,7 @@ export const Hero = () => {
             >
               <Image
                 alt="Dhanesh Mekalthuru — Full Stack Developer"
-                src="https://res.cloudinary.com/dhzw6k0vc/image/upload/v1763133090/DN_u5rrpd.png"
+                src="/portrait.webp"
                 fill
                 sizes="280px"
                 priority
@@ -273,8 +272,7 @@ export const Hero = () => {
               <div
                 className="absolute inset-0 pointer-events-none"
                 style={{
-                  background:
-                    "linear-gradient(to top, rgba(245,158,11,0.12) 0%, transparent 50%)",
+                  background: "linear-gradient(to top, rgba(245,158,11,0.12) 0%, transparent 50%)",
                 }}
               />
             </div>
@@ -294,16 +292,13 @@ export const Hero = () => {
                 className="w-1.5 h-1.5 rounded-full amber-pulse"
                 style={{ background: "#4ade80" }}
               />
-              <span
-                className="text-xs font-mono"
-                style={{ color: "var(--p-text-muted)" }}
-              >
+              <span className="text-xs font-mono" style={{ color: "var(--p-text-muted)" }}>
                 Open to work
               </span>
             </motion.div>
           </motion.div>
         </div>
-      </div>
+      </motion.div>
 
       {/* ── Bottom stats bar ── */}
       <motion.div
@@ -355,14 +350,8 @@ export const Hero = () => {
             }}
           >
             <span>Scroll</span>
-            <span
-              className="block w-8 h-px"
-              style={{ background: "var(--p-border-mid)" }}
-            />
-            <span
-              style={{ color: "var(--p-accent)" }}
-              className="animate-bounce inline-block"
-            >
+            <span className="block w-8 h-px" style={{ background: "var(--p-border-mid)" }} />
+            <span style={{ color: "var(--p-accent)" }} className="animate-bounce inline-block">
               ↓
             </span>
           </div>
