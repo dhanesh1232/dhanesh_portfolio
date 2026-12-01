@@ -19,7 +19,6 @@ import {
   SiN8N,
   SiNextdotjs,
   SiNodedotjs,
-  SiOpenai,
   SiPostgresql,
   SiPrisma,
   SiReact,
@@ -28,6 +27,8 @@ import {
   SiTypescript,
   SiVercel,
 } from "react-icons/si";
+// react-icons 5.5 dropped SiOpenai (simple-icons removed the OpenAI mark).
+import { RiOpenaiFill } from "react-icons/ri";
 import Logomarquee from "./Marquee";
 
 // ── Skill data ────────────────────────────────────────────────────
@@ -204,7 +205,7 @@ const skills: SkillsRecord = {
     {
       id: "AI",
       name: "AI / LLMs",
-      Icon: SiOpenai,
+      Icon: RiOpenaiFill,
       level: 85,
       color: "text-purple-400",
       relay: "purple",
