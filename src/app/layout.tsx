@@ -136,14 +136,6 @@ export default function RootLayout({
                 "Personal portfolio of Dhanesh Mekalthuru (Erix) — founder of ECODrIx and architect of the ERIX product suite.",
               inLanguage: "en",
               publisher: { "@id": "https://portfolio.ecodrix.com/#dhanesh" },
-              potentialAction: {
-                "@type": "SearchAction",
-                target: {
-                  "@type": "EntryPoint",
-                  urlTemplate: "https://portfolio.ecodrix.com/?q={search_term_string}",
-                },
-                "query-input": "required name=search_term_string",
-              },
             }),
           }}
         />
